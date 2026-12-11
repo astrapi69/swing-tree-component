@@ -20,7 +20,6 @@ meanbean-version = "2.0.3"
 menu-action-version = "5.1"
 miglayout-swing-version = "11.4.3"
 model-data-version = "3.2.1"
-roboter-version = "3"
 silk-icon-theme-version = "1"
 silly-collection-version = "30.0"
 silly-io-version = "5.0"
@@ -51,7 +50,6 @@ meanbean = { module = "org.meanbean:meanbean", version.ref = "meanbean-version" 
 menu-action = { module = "io.github.astrapi69:menu-action", version.ref = "menu-action-version" }
 miglayout-swing = { module = "com.miglayout:miglayout-swing", version.ref = "miglayout-swing-version" }
 model-data = { module = "io.github.astrapi69:model-data", version.ref = "model-data-version" }
-roboter = { module = "io.github.astrapi69:roboter", version.ref = "roboter-version" }
 silk-icon-theme = { module = "io.github.astrapi69:silk-icon-theme", version.ref = "silk-icon-theme-version" }
 silly-collection = { module = "io.github.astrapi69:silly-collection", version.ref = "silly-collection-version" }
 silly-io = { module = "io.github.astrapi69:silly-io", version.ref = "silly-io-version" }
@@ -84,7 +82,6 @@ core-dependencies = [
     "menu-action",
     "miglayout-swing",
     "model-data",
-    "roboter",
     "silly-collection",
     "swing-base-components",
     "swing-model-components",

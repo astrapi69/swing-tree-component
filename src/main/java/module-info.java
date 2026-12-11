@@ -31,7 +31,6 @@ module swing.tree.component.main
 	requires io.github.astrapisixtynine.swing.base.components;
 	requires swing.table.components.main;
 	requires io.github.astrapisixtynine.menu.action;
-	requires roboter.main;
 	requires component.model.main;
 	requires swing.model.components.main;
 	requires com.miglayout.core;
