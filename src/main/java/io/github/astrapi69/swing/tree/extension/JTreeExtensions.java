@@ -24,7 +24,6 @@
  */
 package io.github.astrapi69.swing.tree.extension;
 
-import java.awt.MouseInfo;
 import java.awt.Point;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
@@ -37,7 +36,6 @@ import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.TreeNode;
 import javax.swing.tree.TreePath;
 
-import io.github.astrapi69.roboter.MouseExtensions;
 import lombok.NonNull;
 
 /**
@@ -209,32 +207,49 @@ public class JTreeExtensions
 	}
 
 	/**
-	 * Gets the selected tree node as {@link DefaultMutableTreeNode} object
+	 * Gets the selected tree node as {@link DefaultMutableTreeNode} object: the last component of
+	 * the tree's selection, as {@link JTree#getLastSelectedPathComponent()} names it. Until 4.0
+	 * this method returned the node under the mouse pointer when nothing was selected; that is
+	 * {@link #getTreeNodeUnderPointer(JTree)} now (#35).
 	 *
 	 * @param <T>
 	 *            the generic type
 	 * @param tree
 	 *            the tree
-	 * @return the selected user object from the given {@link JTree} object
+	 * @return the selected tree node, or an empty {@link Optional} when nothing is selected,
+	 *         whether or not the tree is showing
 	 */
 	@SuppressWarnings("unchecked")
 	public static <T extends DefaultMutableTreeNode> Optional<T> getSelectedTreeNode(
 		final @NonNull JTree tree)
 	{
-		T selectedTreeNode = (T)tree.getLastSelectedPathComponent();
-		if (selectedTreeNode != null)
+		return Optional.ofNullable((T)tree.getLastSelectedPathComponent());
+	}
+
+	/**
+	 * Gets the tree node in the row the mouse pointer rests on, read through
+	 * {@link JTree#getMousePosition()} in the tree's own coordinates. It selects nothing.
+	 *
+	 * @param <T>
+	 *            the generic type
+	 * @param tree
+	 *            the tree
+	 * @return the tree node under the mouse pointer, or an empty {@link Optional} when the tree is
+	 *         not showing, the pointer is not directly over it or no row lies under the pointer
+	 */
+	public static <T extends DefaultMutableTreeNode> Optional<T> getTreeNodeUnderPointer(
+		final @NonNull JTree tree)
+	{
+		if (!tree.isShowing())
 		{
-			return Optional.of(selectedTreeNode);
+			return Optional.empty();
 		}
-		else
+		Point pointer = tree.getMousePosition();
+		if (pointer == null)
 		{
-			if (MouseExtensions.isMouseWithin(tree))
-			{
-				Point location = MouseInfo.getPointerInfo().getLocation();
-				return getSelectedDefaultMutableTreeNode(tree, location.x, location.y);
-			}
+			return Optional.empty();
 		}
-		return Optional.empty();
+		return getSelectedDefaultMutableTreeNode(tree, pointer.x, pointer.y);
 	}
 
 	/**
