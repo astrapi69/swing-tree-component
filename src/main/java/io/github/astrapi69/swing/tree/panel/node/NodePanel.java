@@ -105,11 +105,9 @@ public class NodePanel extends BasePanel<NodeModel>
 		List<String> items = new ArrayList<>();
 		items.add(NO_ICON);
 		items.addAll(iconNodeModel.getIconPathChoices());
+		IconPathEntry entry = new IconPathEntry(iconNodeModel);
 		return new JMComboBox<String, DefaultComboBoxModel<String>>(items.toArray(new String[0]),
-			LambdaModel.of(
-				() -> iconNodeModel.getIconPath() == null ? NO_ICON : iconNodeModel.getIconPath(),
-				iconPath -> iconNodeModel
-					.setIconPath(iconPath == null || iconPath.isEmpty() ? null : iconPath)));
+			LambdaModel.of(entry::get, entry::set));
 	}
 
 	@Override
@@ -149,6 +147,30 @@ public class NodePanel extends BasePanel<NodeModel>
 		{
 			add(lblIconPath, "grow");
 			add(cmbIconPath, new CC().grow());
+		}
+	}
+
+	/**
+	 * Maps the icon path of an {@link IconNodeModel} to the entries of the icon field and back:
+	 * null is the entry for no icon
+	 */
+	private static final class IconPathEntry
+	{
+		private final IconNodeModel iconNodeModel;
+
+		IconPathEntry(final IconNodeModel iconNodeModel)
+		{
+			this.iconNodeModel = iconNodeModel;
+		}
+
+		String get()
+		{
+			return iconNodeModel.getIconPath() == null ? NO_ICON : iconNodeModel.getIconPath();
+		}
+
+		void set(final String entry)
+		{
+			iconNodeModel.setIconPath(entry == null || entry.isEmpty() ? null : entry);
 		}
 	}
 }
