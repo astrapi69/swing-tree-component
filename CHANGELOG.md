@@ -1,6 +1,44 @@
 ## Change log
 ----------------------
 
+Version 4.0
+-------------
+
+A major release: `JTreeExtensions.getSelectedTreeNode` no longer answers with the node under the mouse pointer,
+roboter leaves the dependencies, and the tree panel gains an icon field. It builds with swing-renderer 3.3 and
+swing-table-components 4.0 and needs JDK 25 or newer, as 3.2 did.
+
+BREAKING CHANGES:
+
+- `JTreeExtensions.getSelectedTreeNode(JTree)`, and with it `getSelectedUserObject(JTree)`, returns the tree's
+  selection only, an empty `Optional` when nothing is selected, whether or not the tree is showing. Until 3.3 it
+  returned the node under the mouse pointer when nothing was selected, threw `IllegalComponentStateException` when
+  the tree was not showing, and read that node at the screen's coordinates where the tree's own were meant. A caller
+  that wants the node under the pointer calls the new `JTreeExtensions.getTreeNodeUnderPointer(JTree)`, which reads
+  it in the tree's own coordinates and selects nothing (#35, PR #36)
+- roboter leaves the runtime dependencies and the module descriptor: no class of the library uses it since #35. A
+  project that got roboter through swing-tree-component and uses it declares roboter itself (PR #37)
+
+ADDED:
+
+- `NodePanel`, the panel behind "New node" and "Edit node", offers an icon field when its model is the new
+  `IconNodeModel`, which extends `NodeModel` with `iconPath` and the `iconPathChoices` to pick from. The first entry
+  of the combo box is empty and stands for no icon, read back as null. A plain `NodeModel` gives the panel as before
+  (#38, PR #39)
+
+CHANGED:
+
+- the runtime dependency swing-renderer is 3.3 instead of 3.1: a leaf in a tree now shows its `iconPath` or
+  `selectedIconPath`, the one a caller picks in the icon field of `NodePanel`, and an icon path that names no
+  resource shows the default icon instead of making the painting throw (astrapi69/swing-renderer#24, PR #40)
+- the runtime dependency swing-table-components is 4.0 instead of 3.2 (#31). 4.0 needs Java 25, removes 15 classes
+  that swing-tree-component does not use, and its table models take `Map.Entry` and records of their own instead of
+  silly-bean's `KeyValuePair`, `Triple` and `Quattro`; swing-tree-component links only against `GenericJTable`,
+  `GenericTableModel`, `DynamicTableModel` and `DynamicTableColumnsModel`, which 4.0 keeps. With it silly-bean leaves
+  the runtime class path, jobj-core is 10.0 and jobj-reflect 3. **Note:** a project that got silly-bean through
+  swing-tree-component and uses its types declares silly-bean itself; one that uses swing-table-components through
+  swing-tree-component reads the BREAKING CHANGES of swing-table-components 4.0
+
 Version 3.3
 -------------
 
