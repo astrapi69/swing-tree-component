@@ -109,6 +109,31 @@ Release version numbers will be incremented in the following format:
 For detailed information on versioning you can visit
 the [wiki page](https://github.com/lightblueseas/mvn-parent-projects/wiki/Semantic-Versioning).
 
+## Releasing
+
+What a release consists of, in the order it is run:
+
+1. **One pull request** with the CHANGELOG entry and `projectVersion` without `-SNAPSHOT`
+   (`docs: changelog for vX.Y, and the version that carries it`), the build green on it.
+2. **The release gate** on the head of that pull request: the family's `library-gate.yml` in
+   [astrapi69/astrapi69](https://github.com/astrapi69/astrapi69), started by `workflow_dispatch`, with
+   mystic-crypt-ui as the consumer (`consumer_version_key=swing-tree-component-version`,
+   `consumer_prepare=release-jar`), building and testing against the candidate.
+3. **Tag the merge commit** `RELEASE-X.Y` (`git tag -a RELEASE-X.Y`, which is what `make tag-release` does,
+   with the message `New release in version X.Y`) and push the tag. `publish.yml` uploads to the Central
+   Portal, where the maintainer releases the deployment. A pushed tag is never moved or deleted; a failed
+   run is fixed on the branch and re-run.
+4. **`main` follows the release**: a fast-forward onto the tag where `main` is an ancestor,
+   `git push origin "RELEASE-X.Y^{}:main"`, else a merge of the tag; never a force push, and
+   `git diff RELEASE-X.Y main` stays empty.
+5. **Verify on Central**: the pom, the jar and their `.asc`, and `gpg --verify` reporting the signing
+   subkey.
+6. **GitHub release** from the CHANGELOG entry, created as a draft with `--verify-tag` and published after
+   the verification.
+7. **Open the next cycle**: `projectVersion` to the next `-SNAPSHOT`, with an empty CHANGELOG heading.
+8. **Bump drafts in the consumers**: in every repository of the family that declares swing-tree-component,
+   a draft pull request that raises it to the release, so that a break shows the day the release appears.
+
 ## Want to Help and improve it? ###
 
 The source code for swing-tree-component are on GitHub. Please feel free to fork and send pull
