@@ -15,6 +15,12 @@ CHANGED:
   and tree-api to 2.2.1
 - update of test dependency test-object to version 9.1
 
+FIXED:
+
+- the module descriptor requires Lombok only to compile. Up to 4.0 it required it at run time as well, although no
+  POM names it, so an application on the module path had to bring it. component-model 2.1, swing-model-components 1.4
+  and swing-renderer 3.3, which this library depends on, still require it
+
 Version 4.0
 -------------
 

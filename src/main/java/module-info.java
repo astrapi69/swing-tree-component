@@ -24,7 +24,7 @@ module swing.tree.component.main
 	requires io.github.astrapisixtynine.data.api;
 	requires io.github.astrapisixtynine.design.patterns.visitor;
 	requires io.github.astrapisixtynine.gen.tree;
-	requires lombok;
+	requires static lombok;
 	requires org.danekja.jdk.serializable.functional;
 	requires swing.renderer.main;
 	requires model.data;
