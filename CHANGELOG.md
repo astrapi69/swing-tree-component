@@ -4,6 +4,17 @@
 Version 4.1-SNAPSHOT
 -------------
 
+CHANGED:
+
+- update of gradle to new version 9.9.4
+- update of gradle plugins: spotless to version 8.12.0, version-catalog-update to 1.1.3, own-display and
+  test-results-complete to 1.1, lombok to 9.8.3, versions to 0.67.0
+- update of dependency lombok to new version 1.18.48, which is needed at compile time only
+- update of dependencies commons-lang3 to version 3.22.0, component-model to 2.1, data-api to 5.1, gen-tree to 11.1.2,
+  icon-img-extensions to 4.2, miglayout-swing to 11.5.3, swing-base-components to 5.3.1, swing-model-components to 1.4
+  and tree-api to 2.2.1
+- update of test dependency test-object to version 9.1
+
 Version 4.0
 -------------
 
