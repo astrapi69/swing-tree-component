@@ -10,16 +10,17 @@ CHANGED:
 - update of gradle plugins: spotless to version 8.12.0, version-catalog-update to 1.1.3, own-display and
   test-results-complete to 1.1, lombok to 9.8.3, versions to 0.67.0
 - update of dependency lombok to new version 1.18.48, which is needed at compile time only
-- update of dependencies commons-lang3 to version 3.22.0, component-model to 2.1, data-api to 5.1, gen-tree to 11.1.2,
-  icon-img-extensions to 4.2, miglayout-swing to 11.5.3, swing-base-components to 5.3.1, swing-model-components to 1.4
-  and tree-api to 2.2.1
+- update of dependencies commons-lang3 to version 3.22.0, component-model to 2.1, data-api to 5.1, icon-img-extensions
+  to 4.2, miglayout-swing to 11.5.3, swing-base-components to 5.3.1, swing-model-components to 1.4 and tree-api to 2.2.1
+- update of dependencies gen-tree to new major version 12, which needs Java 25 as this library does, swing-renderer to
+  3.4 and swing-table-components to 4.1
 - update of test dependency test-object to version 9.1
 
 FIXED:
 
 - the module descriptor requires Lombok only to compile. Up to 4.0 it required it at run time as well, although no
-  POM names it, so an application on the module path had to bring it. component-model 2.1, swing-model-components 1.4
-  and swing-renderer 3.3, which this library depends on, still require it
+  POM names it, so an application on the module path had to bring it. component-model 2.1 and swing-model-components
+  1.4, which this library depends on, still require it
 
 Version 4.0
 -------------
