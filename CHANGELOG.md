@@ -15,6 +15,7 @@ CHANGED:
 - update of dependencies gen-tree to new major version 12, which needs Java 25 as this library does, swing-renderer to
   3.4 and swing-table-components to 4.1
 - update of test dependency test-object to version 9.1
+- the javadoc jar holds no web fonts any more, which made it about 4 MB larger; the pages use the fonts of the system
 
 FIXED:
 
